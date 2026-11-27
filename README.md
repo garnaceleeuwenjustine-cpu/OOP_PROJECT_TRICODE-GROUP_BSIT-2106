@@ -141,41 +141,49 @@ Custom canvases such as <code>WorldMapPanel.MapCanvas</code> and <code>StoryIntr
 
 ---
 
-## 🖼️ Artwork Preview
+## 🗺️ Artwork & Backgrounds
 
-| Title Artwork | Starting Forest |
+### World Map
+
+<p align="center">
+  <img src="assets/maps/luma-world-map.png" alt="Luma world map" width="900">
+</p>
+
+### Battle Backgrounds
+
+| Starting Forest | Whispering Forest | Ember Mountain |
+| :---: | :---: | :---: |
+| <img src="assets/battle-backgrounds/starting-forest.png" alt="Starting Forest" width="320"> | <img src="assets/battle-backgrounds/whispering-forest.png" alt="Whispering Forest" width="320"> | <img src="assets/battle-backgrounds/ember-mountain.png" alt="Ember Mountain" width="320"> |
+
+| Ethics Academy | Luma Harbor |
 | :---: | :---: |
-| <img src="assets/title-screen.png" alt="Echoes of Luma title artwork" width="480"> | <img src="assets/battle-backgrounds/starting-forest.png" alt="Starting Forest battle background" width="480"> |
-
----
-
+| <img src="assets/battle-backgrounds/ethics-academy.png" alt="Ethics Academy" width="320"> | <img src="assets/battle-backgrounds/luma-harbor.png" alt="Luma Harbor" width="320"> |
 ## 👥 Team
 
 <table align="center">
   <tr>
     <td align="center" width="220">
-      <img src="screenshots/justine.png" width="130" alt="Justine"><br>
-      <strong>Justine</strong><br>
+      <a href="https://github.com/garnaceleeuwenjustine-cpu"><img src="screenshots/justine.png" width="130" alt="Justine"><br><strong>Justine</strong></a><br>
+      <a href="https://github.com/garnaceleeuwenjustine-cpu">GitHub Profile</a><br>
       Project Leader &amp; Integration
     </td>
     <td align="center" width="220">
-      <img src="screenshots/bryan.png" width="130" alt="Bryan"><br>
-      <strong>Bryan</strong><br>
+      <a href="https://github.com/jamesbryandeguzman5-spec"><img src="screenshots/bryan.png" width="130" alt="Bryan"><br><strong>Bryan</strong></a><br>
+      <a href="https://github.com/jamesbryandeguzman5-spec">GitHub Profile</a><br>
       World Map &amp; Navigation
     </td>
     <td align="center" width="220">
-      <img src="screenshots/kayce.png" width="130" alt="Kayce"><br>
-      <strong>Kayce</strong><br>
+      <a href="https://github.com/kayce-coliat"><img src="screenshots/kayce.png" width="130" alt="Kayce"><br><strong>Kayce</strong></a><br>
+      <a href="https://github.com/kayce-coliat">GitHub Profile</a><br>
       Story &amp; Starter Choice
     </td>
     <td align="center" width="220">
-      <img src="screenshots/richchen.png" width="130" alt="Richchen"><br>
-      <strong>Richchen</strong><br>
+      <a href="https://github.com/richchenmarasigan"><img src="screenshots/richchen.png" width="130" alt="Richchen"><br><strong>Richchen</strong></a><br>
+      <a href="https://github.com/richchenmarasigan">GitHub Profile</a><br>
       Bag, Shop &amp; Storage
     </td>
   </tr>
 </table>
-
 ## 🙏 Acknowledgements
 
 Created as an educational project for an Object-Oriented Programming course. We thank our instructor, classmates, families, and everyone who supported the team and shared feedback during development.
