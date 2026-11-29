@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/title-screen.png" alt="Echoes of Luma title artwork" width="100%">
+  <img src="assets/readme-title-loop.gif" alt="Echoes of Luma animated title banner with a shimmering logo and sparkles" width="100%">
 </p>
 
 <div align="center">
@@ -257,18 +257,18 @@ classDiagram
 
 ## Sample Screenshots / Output / Highlights
 
-The repository currently contains the title artwork, world map, and battle backgrounds shown below, but it does not yet include captured screenshots of the running game. These images are the visual assets used by the game, not screenshots of its interface.
+The repository includes looping title and map animations built from the game's original artwork, along with battle backgrounds. These are visual highlights, not captured screenshots of the running interface; gameplay screenshots have not yet been added.
 
-### Title Screen Artwork
+### Animated Title Banner
 
 <p align="center">
-  <img src="assets/title-screen.png" alt="Echoes of Luma title screen artwork" width="900">
+  <img src="assets/readme-title-loop.gif" alt="The Echoes of Luma title scene with twinkling light and a moving logo shimmer" width="800">
 </p>
 
-### World Map
+### World Map Route Animation
 
 <p align="center">
-  <img src="assets/maps/luma-world-map.png" alt="Luma world map" width="900">
+  <img src="assets/readme-map-route.gif" alt="A glowing marker traveling along Luma's connected road routes" width="480">
 </p>
 
 ### Battle Backgrounds
