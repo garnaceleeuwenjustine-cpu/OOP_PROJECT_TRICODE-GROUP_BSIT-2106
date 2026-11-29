@@ -284,7 +284,7 @@ The repository includes looping title and map animations built from the game's o
 ## Thank You Message
 
 <p align="center">
-  <img src="assets/readme-thank-you.gif" alt="Echoes of Luma thank-you card with the original sticker gently bobbing among small hearts and sparkles" width="100%">
+  <img src="assets/readme-thank-you.gif" alt="Thank you, Ma'am Fatima! The original sticker floats beside pixel beasts that walk, sit, and lie down." width="100%">
 </p>
 
 ## Team Members
