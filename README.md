@@ -7,6 +7,8 @@
   <h3>Catch. Learn. Grow. — A Beast Trainer Adventure</h3>
 </div>
 
+## Project Description
+
 <p align="center">
   <strong>Echoes of Luma</strong> is an original Java Swing RPG about exploring a world of magical beasts, learning through ethical choices, and growing stronger with a trusted team.
 </p>
@@ -23,6 +25,21 @@ The journey begins in Starting Forest, where the player lives with their grandmo
 
 Players travel through regions, meet new beasts, answer ethics questions during battles, and build a team along the way. Each captured beast can unlock a new learning in the Beast Dex.
 
+## Problem Being Addressed
+
+Ethics and values can be difficult to explore through lectures alone. Echoes of Luma puts players in short, understandable dilemmas during battles so they can consider values such as honesty, fairness, empathy, and responsibility while seeing the consequences of their choices in a game.
+
+## Project Objectives
+
+- Create a playable, story-driven Java desktop game that combines exploration, turn-based battles, and beast collection.
+- Give players practice thinking through ethical situations and explaining value-based choices.
+- Demonstrate object-oriented programming through reusable game classes, encapsulated game data, inheritance, and polymorphic screen rendering.
+- Track local adventure progress, collected beasts, items, and stage unlocks.
+
+## Target Users
+
+The game is intended for students and casual RPG players who enjoy creature-collecting adventures and want an interactive way to think about everyday ethical choices.
+
 ### Main Features
 
 | Feature | Description |
@@ -37,7 +54,18 @@ Players travel through regions, meet new beasts, answer ethics questions during 
 
 ---
 
-## 📦 OOP Concepts Applied
+## Technologies Used
+
+- **Java SE 25** for the game logic and desktop application.
+- **Swing, AWT, and Java2D** for windows, controls, graphics, animation, and custom painting.
+- **Java Sound API** for original synthesized button, dialogue, battle, and move cues.
+- **Java Properties and file I/O** for local save data.
+- **PNG and JPEG assets** for trainer, beast, map, and battle-scene artwork.
+- **Visual Studio Code** and its Java extension are optional development and launch tools.
+
+The project uses Java's standard libraries and does not require third-party dependencies.
+
+## 📦 OOP Concepts Demonstrated
 
 ### 🔒 Encapsulation
 
@@ -125,7 +153,7 @@ Custom screens override Swing's <code>paintComponent</code> method. When Swing r
 
 ---
 
-## 🖥️ How to Run the Game
+## 🖥️ Instructions for Running the Program
 
 ### Prerequisites
 
@@ -161,7 +189,15 @@ Custom screens override Swing's <code>paintComponent</code> method. When Swing r
 
 ---
 
-## 🗺️ Artwork & Backgrounds
+## Sample Screenshots and Game Visuals
+
+The repository currently contains the title artwork, world map, and battle backgrounds shown below, but it does not yet include captured screenshots of the running game. These images are the visual assets used by the game, not screenshots of its interface.
+
+### Title Screen Artwork
+
+<p align="center">
+  <img src="assets/title-screen.png" alt="Echoes of Luma title screen artwork" width="900">
+</p>
 
 ### World Map
 
@@ -178,7 +214,24 @@ Custom screens override Swing's <code>paintComponent</code> method. When Swing r
 | Ethics Academy | Luma Harbor |
 | :---: | :---: |
 | <img src="assets/battle-backgrounds/ethics-academy.png" alt="Ethics Academy" width="320"> | <img src="assets/battle-backgrounds/luma-harbor.png" alt="Luma Harbor" width="320"> |
-## 👥 Team
+
+## Known Limitations
+
+- This version is a single-player desktop game; it has no online multiplayer or cloud account system.
+- Progress is stored locally on the computer, so it is not automatically shared between devices.
+- The adventure uses a finite set of authored regions, beasts, items, and ethics scenarios.
+- The provided launcher scripts target Windows and require JDK 25 or newer.
+- Captured gameplay screenshots have not yet been added to the repository; the gallery above shows the game's bundled visual assets.
+
+## Future Improvements
+
+- Add captured screenshots and a short gameplay guide to the repository.
+- Expand the regions, beast roster, moves, items, and ethics question bank.
+- Add more accessibility options, including configurable text size and additional display settings.
+- Add save export/import or cloud synchronization so progress can move between computers.
+- Gather player feedback and refine scenario wording, battle balance, and onboarding.
+
+## 👥 Team Members and Roles
 
 <table align="center">
   <tr>
@@ -204,6 +257,14 @@ Custom screens override Swing's <code>paintComponent</code> method. When Swing r
     </td>
   </tr>
 </table>
+
+## Project Contributors
+
+- [@garnaceleeuwenjustine-cpu](https://github.com/garnaceleeuwenjustine-cpu) — Justine, project leader and integration.
+- [@jamesbryandeguzman5-spec](https://github.com/jamesbryandeguzman5-spec) — Bryan, world map and navigation.
+- [@kayce-coliat](https://github.com/kayce-coliat) — Kayce, story and starter choice.
+- [@richchenmarasigan](https://github.com/richchenmarasigan) — Richchen, bag, shop, and storage.
+
 ## 🙏 Acknowledgements
 
 Created as an educational project for an Object-Oriented Programming course. We thank our instructor, classmates, families, and everyone who supported the team and shared feedback during development.
