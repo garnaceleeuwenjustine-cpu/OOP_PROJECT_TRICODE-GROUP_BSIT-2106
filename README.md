@@ -25,22 +25,7 @@ The journey begins in Starting Forest, where the player lives with their grandmo
 
 Players travel through regions, meet new beasts, answer ethics questions during battles, and build a team along the way. Each captured beast can unlock a new learning in the Beast Dex.
 
-## Problem Being Addressed
-
-Ethics and values can be difficult to explore through lectures alone. Echoes of Luma puts players in short, understandable dilemmas during battles so they can consider values such as honesty, fairness, empathy, and responsibility while seeing the consequences of their choices in a game.
-
-## Project Objectives
-
-- Create a playable, story-driven Java desktop game that combines exploration, turn-based battles, and beast collection.
-- Give players practice thinking through ethical situations and explaining value-based choices.
-- Demonstrate object-oriented programming through reusable game classes, encapsulated game data, inheritance, and polymorphic screen rendering.
-- Track local adventure progress, collected beasts, items, and stage unlocks.
-
-## Target Users
-
-The game is intended for students and casual RPG players who enjoy creature-collecting adventures and want an interactive way to think about everyday ethical choices.
-
-### Main Features
+## Project Features
 
 | Feature | Description |
 | :--- | :--- |
@@ -54,18 +39,7 @@ The game is intended for students and casual RPG players who enjoy creature-coll
 
 ---
 
-## Technologies Used
-
-- **Java SE 25** for the game logic and desktop application.
-- **Swing, AWT, and Java2D** for windows, controls, graphics, animation, and custom painting.
-- **Java Sound API** for original synthesized button, dialogue, battle, and move cues.
-- **Java Properties and file I/O** for local save data.
-- **PNG and JPEG assets** for trainer, beast, map, and battle-scene artwork.
-- **Visual Studio Code** and its Java extension are optional development and launch tools.
-
-The project uses Java's standard libraries and does not require third-party dependencies.
-
-## 📦 OOP Concepts Demonstrated
+## OOP Principles Applied
 
 ### 🔒 Encapsulation
 
@@ -75,16 +49,6 @@ The <code>CreaturePC</code> screen keeps party members, storage boxes, item stoc
     private final List<Creature> party =
         new ArrayList<>(Collections.nCopies(PARTY_SIZE, null));
     private final List<List<Creature>> boxes = new ArrayList<>();
-
-### 🧩 Abstraction
-
-The map and audio systems expose small operations so callers do not need to handle their internal drawing, route calculations, waveform synthesis, or audio playback.
-
-    worldMapPanel.setTrainer(trainerPortrait, trainerName);
-    worldMapPanel.setProgress(stageProgress);
-    GameAudio.play(GameAudio.Cue.CLICK);
-
-For example, <code>WorldMapPanel</code> converts a destination choice into road-based movement, while <code>GameAudio</code> maps a cue to the sound played by the game.
 
 ### 🌿 Inheritance
 
@@ -107,13 +71,25 @@ Custom screens override Swing's <code>paintComponent</code> method. When Swing r
 
 <code>WorldMapPanel.MapCanvas</code> and <code>StoryIntroPanel.Scene</code> both use this same Swing hook with different drawing behavior.
 
+### 🧩 Abstraction
+
+The map and audio systems expose small operations so callers do not need to handle their internal drawing, route calculations, waveform synthesis, or audio playback.
+
+    worldMapPanel.setTrainer(trainerPortrait, trainerName);
+    worldMapPanel.setProgress(stageProgress);
+    GameAudio.play(GameAudio.Cue.CLICK);
+
+For example, <code>WorldMapPanel</code> converts a destination choice into road-based movement, while <code>GameAudio</code> maps a cue to the sound played by the game.
+
 ### 🔗 Composition
 
 <code>BattleDemo</code> coordinates the story, starter selection, world map, battle arena, menu, and <code>CreaturePC</code> screens. The map panel owns its map canvas and road data; the inventory panel owns its party, storage, and item views.
 
-## 🗂️ Program Structure
+## Project Structure
 
     EchoesOfLuma/
+    ├── .vscode/
+    │   └── launch.json
     ├── assets/
     │   ├── bags/
     │   ├── battle-backgrounds/
@@ -121,8 +97,10 @@ Custom screens override Swing's <code>paintComponent</code> method. When Swing r
     │   ├── maps/
     │   ├── trainers/
     │   └── title-screen.png
+    ├── docs/
+    │   └── Project-Proposal.docx
     ├── screenshots/
-    │   ├── justine.png
+    │   ├── justine.png     (team portrait)
     │   ├── bryan.png
     │   ├── kayce.png
     │   └── richchen.png
@@ -139,21 +117,109 @@ Custom screens override Swing's <code>paintComponent</code> method. When Swing r
     │       ├── BeastIllustrations.java
     │       ├── GameAudio.java
     │       └── PixelBitmapFont.java
-    ├── .vscode/
+    ├── tools/
+    │   └── BeastSvgExporter.java
     ├── build.bat
     ├── run.bat
-    └── README.md
+    └── README.md           (includes the UML diagram below)
+
+The repository also keeps a few earlier standalone source and image files at the root. The launch scripts compile the files under <code>src/</code>.
 
 ### Main Roles
 
 - <code>Main</code> and <code>BattleDemo</code> launch the game and coordinate the title screen, story, map, battles, and results.
 - <code>StoryIntroPanel</code>, <code>StarterChoicePanel</code>, and <code>WorldMapPanel</code> present the opening story, partner selection, and location progression.
-- <code>CreaturePC</code> and <code>BagPanel</code> manage the party, stored beasts, items, shop, and inventory interface.
+- <code>CreaturePC</code> manages the in-game party, storage, shop, and inventory; <code>BagPanel</code> presents the bag progression screen.
 - <code>GameAudio</code>, <code>BeastAnimator</code>, <code>BeastIllustrations</code>, and <code>PixelBitmapFont</code> support the game's sound, creature visuals, animation, and text style.
+
+### UML Class Diagram
+
+This class diagram summarizes the main entry point, game coordinator, screens, and presentation helpers in the current source tree.
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Main {
+        +main(String[] args) void$
+    }
+    class BattleDemo {
+        -storyIntroPanel StoryIntroPanel
+        -bagPanel CreaturePC
+        -worldMapPanel WorldMapPanel
+        +main(String[] args) void$
+        -startStage(int region, int stage) void
+        -openWorldMap(String returnScreen) void
+    }
+    class JPanel
+    class StoryIntroPanel {
+        +begin(BufferedImage trainerArt, String name) void
+    }
+    class StarterChoicePanel {
+        +StarterChoicePanel(String[] names, String[] types, BufferedImage[] artwork, int[] rosterIndices, IntConsumer onChoose)
+    }
+    class WorldMapPanel {
+        +setTrainer(BufferedImage portrait, String name) void
+        +setProgress(int[] progress) void
+    }
+    class CreaturePC {
+        -Map~ItemId, Integer~ stock
+        -List~Creature~ party
+        -List boxes
+        -int coins
+        +addCaughtBeast(String name, String types, int level, int xp) boolean
+        +buyItem(ItemId item, int quantity) boolean
+        +grantItem(ItemId item, int amount) boolean
+        +getPartySnapshot() List~CreatureInfo~
+    }
+    class CreatureInfo {
+        +String name
+        +String types
+        +int level
+        +int xp
+        +int hp
+        +int maxHp
+        +String condition
+    }
+    class BagPanel {
+        +setBag(boolean femaleCharacter, int level, int potionCount, boolean gift) void
+    }
+    class GameAudio {
+        +play(Cue cue) void$
+        +toggle() void$
+    }
+    class BeastAnimator {
+        +update(double deltaSeconds) void
+        +draw(Graphics2D graphics, int x, int y, int width, int height) void
+    }
+    class BeastIllustrations {
+        +load(String fileName) BufferedImage$
+        +draw(Graphics2D graphics, BufferedImage image, int x, int y, int width, int height, float alpha, boolean flip) void$
+    }
+    class PixelBitmapFont {
+        ~drawCentered(Graphics2D graphics, String text, int centerX, int y, int maxWidth, int scale, Color color) void$
+        ~drawWrapped(Graphics2D graphics, String text, int x, int y, int maxWidth, int lines, int scale, Color color) void$
+    }
+
+    Main ..> BattleDemo : starts
+    BattleDemo *-- StoryIntroPanel : coordinates
+    BattleDemo *-- StarterChoicePanel : creates
+    BattleDemo *-- WorldMapPanel : coordinates
+    BattleDemo *-- CreaturePC : opens bag and storage
+    CreaturePC ..> CreatureInfo : returns snapshots
+    StoryIntroPanel --|> JPanel
+    StarterChoicePanel --|> JPanel
+    WorldMapPanel --|> JPanel
+    CreaturePC --|> JPanel
+    BagPanel --|> JPanel
+    BattleDemo ..> GameAudio : plays cues
+    BattleDemo ..> BeastIllustrations : draws artwork
+    BattleDemo ..> PixelBitmapFont : draws pixel text
+```
 
 ---
 
-## 🖥️ Instructions for Running the Program
+## How to Run the Program
 
 ### Prerequisites
 
@@ -189,7 +255,7 @@ Custom screens override Swing's <code>paintComponent</code> method. When Swing r
 
 ---
 
-## Sample Screenshots and Game Visuals
+## Sample Screenshots / Output / Highlights
 
 The repository currently contains the title artwork, world map, and battle backgrounds shown below, but it does not yet include captured screenshots of the running game. These images are the visual assets used by the game, not screenshots of its interface.
 
@@ -215,23 +281,13 @@ The repository currently contains the title artwork, world map, and battle backg
 | :---: | :---: |
 | <img src="assets/battle-backgrounds/ethics-academy.png" alt="Ethics Academy" width="320"> | <img src="assets/battle-backgrounds/luma-harbor.png" alt="Luma Harbor" width="320"> |
 
-## Known Limitations
+## Thank You Message
 
-- This version is a single-player desktop game; it has no online multiplayer or cloud account system.
-- Progress is stored locally on the computer, so it is not automatically shared between devices.
-- The adventure uses a finite set of authored regions, beasts, items, and ethics scenarios.
-- The provided launcher scripts target Windows and require JDK 25 or newer.
-- Captured gameplay screenshots have not yet been added to the repository; the gallery above shows the game's bundled visual assets.
+<p align="center">
+  Thank you for exploring Luma and supporting our team's project. We hope you enjoy the adventure and the choices along the way!
+</p>
 
-## Future Improvements
-
-- Add captured screenshots and a short gameplay guide to the repository.
-- Expand the regions, beast roster, moves, items, and ethics question bank.
-- Add more accessibility options, including configurable text size and additional display settings.
-- Add save export/import or cloud synchronization so progress can move between computers.
-- Gather player feedback and refine scenario wording, battle balance, and onboarding.
-
-## 👥 Team Members and Roles
+## Team Members
 
 <table align="center">
   <tr>
@@ -258,14 +314,7 @@ The repository currently contains the title artwork, world map, and battle backg
   </tr>
 </table>
 
-## Project Contributors
-
-- [@garnaceleeuwenjustine-cpu](https://github.com/garnaceleeuwenjustine-cpu) — Justine, project leader and integration.
-- [@jamesbryandeguzman5-spec](https://github.com/jamesbryandeguzman5-spec) — Bryan, world map and navigation.
-- [@kayce-coliat](https://github.com/kayce-coliat) — Kayce, story and starter choice.
-- [@richchenmarasigan](https://github.com/richchenmarasigan) — Richchen, bag, shop, and storage.
-
-## 🙏 Acknowledgements
+## Acknowledgment
 
 Created as an educational project for an Object-Oriented Programming course. We thank our instructor, classmates, families, and everyone who supported the team and shared feedback during development.
 
