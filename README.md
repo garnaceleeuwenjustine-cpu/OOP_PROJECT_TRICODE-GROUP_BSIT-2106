@@ -284,7 +284,7 @@ The repository includes looping title and map animations built from the game's o
 ## Thank You Message
 
 <p align="center">
-  Thank you for exploring Luma and supporting our team's project. We hope you enjoy the adventure and the choices along the way!
+  <img src="assets/readme-thank-you.gif" alt="Echoes of Luma thank-you card with the original sticker gently bobbing among small hearts and sparkles" width="100%">
 </p>
 
 ## Team Members
