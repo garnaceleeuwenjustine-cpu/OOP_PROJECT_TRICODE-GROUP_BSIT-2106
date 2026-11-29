@@ -41,27 +41,47 @@ Players travel through regions, meet new beasts, answer ethics questions during 
 
 ### 🔒 Encapsulation
 
-The <code>CreaturePC</code> screen owns the game's item stock, party slots, and storage boxes. Other parts of the game use its provided operations to view or update those systems, while save and refresh details remain inside the class.
+The <code>CreaturePC</code> screen keeps party members, storage boxes, item stock, and save-file details inside the class. Other game screens interact through public methods such as <code>buyItem</code>, <code>consumeItem</code>, and <code>grantItem</code>, so the inventory can validate changes and refresh its display in one place.
+
+    private final Map<ItemId, Integer> stock = new EnumMap<>(ItemId.class);
+    private final List<Creature> party =
+        new ArrayList<>(Collections.nCopies(PARTY_SIZE, null));
+    private final List<List<Creature>> boxes = new ArrayList<>();
 
 ### 🧩 Abstraction
 
-Game systems are separated behind focused classes. For example, <code>GameAudio</code> provides sound cues to the interface without requiring each screen to manage audio generation and playback directly. <code>WorldMapPanel</code> handles map presentation and returns stage selections through callbacks.
+The map and audio systems expose small operations so callers do not need to handle their internal drawing, route calculations, waveform synthesis, or audio playback.
+
+    worldMapPanel.setTrainer(trainerPortrait, trainerName);
+    worldMapPanel.setProgress(stageProgress);
+    GameAudio.play(GameAudio.Cue.CLICK);
+
+For example, <code>WorldMapPanel</code> converts a destination choice into road-based movement, while <code>GameAudio</code> maps a cue to the sound played by the game.
 
 ### 🌿 Inheritance
 
-The story, starter choice, map, bag, and storage screens are specialized Swing panels. They extend <code>JPanel</code> and add their own game-specific layout and behavior.
+The game screens are specialized Swing components. They inherit layout, event handling, and rendering behavior from <code>JPanel</code>, then add their own presentation and controls.
 
-Example (<code>WorldMapPanel.java</code>):
-
-    public final class WorldMapPanel extends JPanel {
-        // Map presentation and stage selection are handled by this panel.
-    }
+    public final class StoryIntroPanel extends JPanel { ... }
+    public final class StarterChoicePanel extends JPanel { ... }
+    public final class WorldMapPanel extends JPanel { ... }
+    public final class CreaturePC extends JPanel { ... }
 
 ### 🎨 Polymorphism
 
-Custom canvases such as <code>WorldMapPanel.MapCanvas</code> and <code>StoryIntroPanel.Scene</code> override Swing's <code>paintComponent</code> hook. Swing calls the implementation belonging to the component being drawn, so each screen can render its own visuals through the shared component interface.
+Custom screens override Swing's <code>paintComponent</code> method. When Swing redraws a component, it invokes that component's own implementation to paint the map, story scene, title screen, or battle arena.
 
----
+    @Override
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        // Paint this screen's custom scene.
+    }
+
+<code>WorldMapPanel.MapCanvas</code> and <code>StoryIntroPanel.Scene</code> both use this same Swing hook with different drawing behavior.
+
+### 🔗 Composition
+
+<code>BattleDemo</code> coordinates the story, starter selection, world map, battle arena, menu, and <code>CreaturePC</code> screens. The map panel owns its map canvas and road data; the inventory panel owns its party, storage, and item views.
 
 ## 🗂️ Program Structure
 
