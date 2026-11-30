@@ -25,6 +25,23 @@ The journey begins in Starting Forest, where the player lives with their grandmo
 
 Players travel through regions, meet new beasts, answer ethics questions during battles, and build a team along the way. Each captured beast can unlock a new learning in the Beast Dex.
 
+## Problem Being Addressed
+
+Ethics lessons are often presented separately from the activities students enjoy. *Echoes of Luma* explores how ethical reflection can fit naturally into a game: players consider a scenario during a beast encounter, choose a response, and receive feedback and a related learning as they progress.
+
+## Project Objectives
+
+- Build a story-led Java desktop RPG with a world map, staged progression, and turn-based beast battles.
+- Let players choose a starter partner, catch beasts, and manage a party, storage, shop, and items.
+- Connect gameplay to values such as honesty, fairness, empathy, and responsibility through scenario-based questions.
+- Apply object-oriented programming concepts in a complete, interactive application.
+
+## Target Users
+
+- Players who enjoy casual role-playing, exploration, and creature-collection games.
+- Students and classroom audiences interested in discussing ethical choices through interactive scenarios.
+- Learners reviewing Java and object-oriented programming through a desktop application.
+
 ## Project Features
 
 | Feature | Description |
@@ -38,6 +55,14 @@ Players travel through regions, meet new beasts, answer ethics questions during 
 | **Original Game Presentation** | Explore custom beast and trainer artwork, location-specific battle backgrounds, animated moves, and original retro-inspired sound effects. |
 
 ---
+
+## Technologies Used
+
+- **Java 25 or newer** for the game and its application logic.
+- **Java Swing, AWT, and Java2D** for the desktop interface, custom drawing, keyboard input, and animation.
+- **Java Sound API** for original chiptune-style effects synthesized at runtime; no downloaded audio is required.
+- **ImageIO** for loading the game's PNG and JPEG artwork.
+- **JDK tools (`javac` and `java`)** through the included Windows `build.bat` and `run.bat` scripts. VS Code's Java extension is optional.
 
 ## OOP Principles Applied
 
@@ -294,13 +319,27 @@ The repository includes looping title and map animations built from the game's o
 | :---: | :---: |
 | <img src="assets/battle-backgrounds/ethics-academy.png" alt="Ethics Academy" width="320"> | <img src="assets/battle-backgrounds/luma-harbor.png" alt="Luma Harbor" width="320"> |
 
+## Known Limitations
+
+- This version is an offline, single-player desktop game. It does not include online play, multiplayer, or cloud save synchronization.
+- The included launch scripts are Windows batch files and require JDK 25 or newer.
+- The available regions, beasts, moves, and ethics scenarios are limited to the content included with this version.
+- The animated artwork shown above is a project highlight; captured screenshots of the running gameplay have not yet been added.
+
+## Future Improvements
+
+- Add more regions, beasts, moves, boss encounters, and ethics scenarios.
+- Add automated checks for stage progression, battle outcomes, catching, and inventory behavior.
+- Add cross-platform launch scripts and improve support for different window sizes and accessibility preferences.
+- Include screenshots and short recordings of the finished game in action.
+
 ## Thank You Message
 
 <p align="center">
   <img src="assets/readme-thank-you.gif" alt="Thank you, Ma'am Fatima! The original sticker floats beside pixel beasts that walk, sit, and lie down." width="100%">
 </p>
 
-## Team Members
+## Team Members and Roles
 
 <table align="center">
   <tr>
@@ -326,6 +365,10 @@ The repository includes looping title and map animations built from the game's o
     </td>
   </tr>
 </table>
+
+## Project Contributors
+
+This is a collaborative project by the four team members listed above. GitHub records merged commits on the [repository contributors page](https://github.com/garnaceleeuwenjustine-cpu/OOP_PROJECT_TRICODE-GROUP_BSIT-2106/graphs/contributors); the team table above links each member's profile and role.
 
 ## Acknowledgment
 
