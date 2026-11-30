@@ -98,7 +98,8 @@ For example, <code>WorldMapPanel</code> converts a destination choice into road-
     │   ├── trainers/
     │   └── title-screen.png
     ├── docs/
-    │   └── Project-Proposal.docx
+    │   ├── Project-Proposal.docx
+    │   └── UML-Class-Diagram.md
     ├── screenshots/
     │   ├── justine.png     (team portrait)
     │   ├── bryan.png
@@ -129,92 +130,104 @@ The repository also keeps a few earlier standalone source and image files at the
 
 - <code>Main</code> and <code>BattleDemo</code> launch the game and coordinate the title screen, story, map, battles, and results.
 - <code>StoryIntroPanel</code>, <code>StarterChoicePanel</code>, and <code>WorldMapPanel</code> present the opening story, partner selection, and location progression.
-- <code>CreaturePC</code> manages the in-game party, storage, shop, and inventory; <code>BagPanel</code> presents the bag progression screen.
+- <code>CreaturePC</code> manages the integrated party, storage, shop, dex, and inventory. <code>BagPanel</code> is a standalone bag-style screen.
 - <code>GameAudio</code>, <code>BeastAnimator</code>, <code>BeastIllustrations</code>, and <code>PixelBitmapFont</code> support the game's sound, creature visuals, animation, and text style.
 
 ### UML Class Diagram
 
-This class diagram summarizes the main entry point, game coordinator, screens, and presentation helpers in the current source tree.
+This grouped map follows the visual style you shared. The full UML class view includes key attributes, operations, inheritance, and composition in [docs/UML-Class-Diagram.md](docs/UML-Class-Diagram.md).
 
 ```mermaid
-classDiagram
-    direction TB
+flowchart TD
+  player(("Player"))
 
-    class Main {
-        +main(String[] args) void$
-    }
-    class BattleDemo {
-        -storyIntroPanel StoryIntroPanel
-        -bagPanel CreaturePC
-        -worldMapPanel WorldMapPanel
-        +main(String[] args) void$
-        -startStage(int region, int stage) void
-        -openWorldMap(String returnScreen) void
-    }
-    class JPanel
-    class StoryIntroPanel {
-        +begin(BufferedImage trainerArt, String name) void
-    }
-    class StarterChoicePanel {
-        +StarterChoicePanel(String[] names, String[] types, BufferedImage[] artwork, int[] rosterIndices, IntConsumer onChoose)
-    }
-    class WorldMapPanel {
-        +setTrainer(BufferedImage portrait, String name) void
-        +setProgress(int[] progress) void
-    }
-    class CreaturePC {
-        -Map~ItemId, Integer~ stock
-        -List~Creature~ party
-        -List boxes
-        -int coins
-        +addCaughtBeast(String name, String types, int level, int xp) boolean
-        +buyItem(ItemId item, int quantity) boolean
-        +grantItem(ItemId item, int amount) boolean
-        +getPartySnapshot() List~CreatureInfo~
-    }
-    class CreatureInfo {
-        +String name
-        +String types
-        +int level
-        +int xp
-        +int hp
-        +int maxHp
-        +String condition
-    }
-    class BagPanel {
-        +setBag(boolean femaleCharacter, int level, int potionCount, boolean gift) void
-    }
-    class GameAudio {
-        +play(Cue cue) void$
-        +toggle() void$
-    }
-    class BeastAnimator {
-        +update(double deltaSeconds) void
-        +draw(Graphics2D graphics, int x, int y, int width, int height) void
-    }
-    class BeastIllustrations {
-        +load(String fileName) BufferedImage$
-        +draw(Graphics2D graphics, BufferedImage image, int x, int y, int width, int height, float alpha, boolean flip) void$
-    }
-    class PixelBitmapFont {
-        ~drawCentered(Graphics2D graphics, String text, int centerX, int y, int maxWidth, int scale, Color color) void$
-        ~drawWrapped(Graphics2D graphics, String text, int x, int y, int maxWidth, int lines, int scale, Color color) void$
-    }
+  subgraph group_start["Application and screens"]
+    main["<b>Main</b><br/>[src/Main.java]<br/>+ main(args): void"]
+    game["<b>BattleDemo</b><br/>[src/echoesofluma/BattleDemo.java]<br/>- activeScreen: String<br/>- arena: Arena<br/>+ main(args): void<br/>- startStage(region, stage): void<br/>- chooseMove(slot), capture(): void<br/>- useBattleItem(item): boolean"]
+    opening["<b>OpeningScene</b><br/>[BattleDemo inner class]<br/>- frame, sceneIndex: int<br/>- advanceOpening(): void"]
+    story["<b>StoryIntroPanel</b><br/>[StoryIntroPanel.java]<br/>- lineIndex, visibleCharacters: int<br/>+ begin(trainerArt, name): void"]
+    starter["<b>StarterChoicePanel</b><br/>[StarterChoicePanel.java]<br/>- onChoose: IntConsumer<br/>+ constructor(names, types, artwork, indices, onChoose)"]
+    menus["<b>MainMenu / InGameMenu</b><br/>[BattleDemo inner classes]<br/>New Game, Continue, Settings<br/>Bag, Dex, Storage, Shop, Learnings"]
+    trainers["<b>TrainerSelectionPanel</b><br/>[BattleDemo inner class]<br/>Select a trainer profile"]
+    partner["<b>BattlePartnerPanel</b><br/>[BattleDemo inner class]<br/>- available: List&lt;Beast&gt;<br/>- selected: Beast"]
+  end
 
-    Main ..> BattleDemo : starts
-    BattleDemo *-- StoryIntroPanel : coordinates
-    BattleDemo *-- StarterChoicePanel : creates
-    BattleDemo *-- WorldMapPanel : coordinates
-    BattleDemo *-- CreaturePC : opens bag and storage
-    CreaturePC ..> CreatureInfo : returns snapshots
-    StoryIntroPanel --|> JPanel
-    StarterChoicePanel --|> JPanel
-    WorldMapPanel --|> JPanel
-    CreaturePC --|> JPanel
-    BagPanel --|> JPanel
-    BattleDemo ..> GameAudio : plays cues
-    BattleDemo ..> BeastIllustrations : draws artwork
-    BattleDemo ..> PixelBitmapFont : draws pixel text
+  subgraph group_map["World map and progression"]
+    world["<b>WorldMapPanel</b><br/>[WorldMapPanel.java]<br/>- locations, roadNetwork<br/>- completedStages: int[5]<br/>+ setTrainer(portrait, name): void<br/>+ setProgress(progress): void"]
+    canvas["<b>MapCanvas</b><br/>[WorldMapPanel inner class]<br/>- playerX, playerY: double<br/>- path: List&lt;Waypoint&gt;<br/>~ setPlayerAt(location): void"]
+    location["<b>Location</b><br/>~ name, description: String<br/>~ x, y: double<br/>~ roadNodeId: String"]
+    road["<b>RoadNode</b><br/>~ id: String<br/>~ x, y: double<br/>~ neighbors: List&lt;String&gt;"]
+    waypoint["<b>Waypoint</b><br/>~ x, y: double"]
+    save["<b>SaveData</b><br/>[BattleDemo inner class]<br/>~ caught, lessonUnlocked: boolean[]<br/>~ experience, completedStages: int[]<br/>~ lastBeast, bagLevel, storyComplete<br/>~ load(), reset(), completeStage(...)"]
+  end
+
+  subgraph group_battle["Battle and learning"]
+    arena["<b>Arena</b><br/>[BattleDemo inner class]<br/>~ player, enemy: Beast<br/>~ phase: Phase<br/>~ selectedCapsule: CapsuleType<br/>~ currentQuestion: EthicsQuestion<br/>- nextEthicsQuestion(), answerEthics(...)"]
+    beast["<b>Beast</b><br/>~ name, types: String<br/>~ hp, maxHp, level: int<br/>~ moves: List&lt;Move&gt;<br/>~ echoPattern: EchoSymbol[]"]
+    move["<b>Move</b><br/>~ name, type, effect: String<br/>~ kind: Kind"]
+    ethics["<b>EthicsQuestion</b><br/>~ topic, scenario: String<br/>~ answers: String[]<br/>~ correctIndex: int<br/>~ explanation: String"]
+    capsule["<b>CapsuleType</b><br/>[enum]<br/>~ affinity, unlock stage<br/>~ isUnlocked(), bonusAgainst(beast): double"]
+    echo["<b>EchoSymbol / Kind / Phase</b><br/>[enums]<br/>Attunement symbols, move effects,<br/>and battle state"]
+  end
+
+  subgraph group_inventory["Party, bag, storage, and shop"]
+    pc["<b>CreaturePC</b><br/>[CreaturePC.java]<br/>- stock: Map&lt;ItemId, Integer&gt;<br/>- party, boxes: Creature lists<br/>- coins, bagLevel: int<br/>+ addCaughtBeast(...): boolean<br/>+ buyItem(...): boolean<br/>+ getPartySnapshot(): List&lt;CreatureInfo&gt;"]
+    creature["<b>Creature</b><br/>~ name, types, condition: String<br/>~ level, xp, hp, maxHp: int"]
+    item["<b>ItemId</b><br/>[enum]<br/>Capsules, potions, cures, tools<br/>~ price, unlockStage, heal: int"]
+    info["<b>CreatureInfo</b><br/>[record]<br/>name, types, level, xp,<br/>hp, maxHp, condition"]
+    bag["<b>BagPanel</b><br/>[BagPanel.java]<br/>Standalone bag-style screen<br/>+ setBag(female, level, potions, gift): void"]
+  end
+
+  subgraph group_support["Art, animation, audio, and text"]
+    illustrations["<b>BeastIllustrations</b><br/>[BeastIllustrations.java]<br/>+ load(fileName): BufferedImage<br/>+ draw(...): void"]
+    animator["<b>BeastAnimator</b><br/>[BeastAnimator.java]<br/>- currentFrame, frameCount: int<br/>+ update(deltaSeconds): void<br/>+ draw(...): void"]
+    audio["<b>GameAudio</b><br/>[GameAudio.java]<br/>+ play(cue): void<br/>+ toggle(): void<br/>+ startOpeningTheme(): void"]
+    font["<b>PixelBitmapFont</b><br/>[PixelBitmapFont.java]<br/>~ drawWrapped(...): void<br/>~ drawCentered(...): void"]
+    preview["<b>BeastDemo</b><br/>[BeastDemo.java]<br/>Standalone artwork preview<br/>Uses BeastIllustrations"]
+  end
+
+  player -->|"starts"| main
+  main -->|"launches"| game
+  game -->|"owns and switches"| menus
+  game -->|"plays"| opening
+  game -->|"starts"| trainers
+  game -->|"starts story"| story
+  story -->|"continues to"| starter
+  game -->|"opens"| world
+  world -->|"stage callback"| game
+  game -->|"runs encounter"| arena
+  game -->|"records progress"| save
+  world -->|"reads progression"| save
+  game -->|"synchronizes party and items"| pc
+  pc -->|"battle item callback"| game
+  pc -->|"exports snapshots"| info
+  pc -->|"stores"| creature
+  pc -->|"uses item catalog"| item
+  arena -->|"battles"| beast
+  arena -->|"asks ethical questions"| ethics
+  arena -->|"throws"| capsule
+  arena -->|"records capture and XP"| save
+  beast -->|"has five"| move
+  beast -->|"loads art with"| illustrations
+  world -->|"draws trainer with"| illustrations
+  game -->|"plays cues with"| audio
+  game -->|"draws dialogue with"| font
+  preview -->|"loads and draws"| illustrations
+  world -->|"contains canvas"| canvas
+  canvas -->|"follows"| waypoint
+  world -->|"contains destinations"| location
+  world -->|"connects paths with"| road
+
+  classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+  classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+  classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+  classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+  classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+  class player,main,game,opening,story,starter,menus,trainers,partner toneBlue
+  class arena,beast,move,ethics,capsule,echo toneAmber
+  class world,canvas,location,road,waypoint,save toneMint
+  class pc,creature,item,info,bag toneRose
+  class illustrations,animator,audio,font,preview toneIndigo
 ```
 
 ---
